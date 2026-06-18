@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "MyPass",
+  "description": "Generate different passwords for different sites with a single passphrase.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "88",
+  "icons": {
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "19": "icons/icon-19.png",
+      "38": "icons/icon-38.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "permissions": [ "tabs", "storage" ]
+}
