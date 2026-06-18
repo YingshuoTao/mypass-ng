@@ -2,6 +2,12 @@
 
 这是 [MyPass](https://github.com/cyfdecyf/mypass) Chrome 扩展的重构版本，适配最新版 Chrome。
 
+> **基于原作者 [Chen Yufei (cyfdecyf)](https://github.com/cyfdecyf) 的 [MyPass](https://github.com/cyfdecyf/mypass)
+> 重构，MIT 协议，© 2013 Chen Yufei。** 密码生成算法源自
+> [One Shall Pass v2](https://github.com/maxtaco/oneshallpass)（Maxwell Krohn）。
+> 完整许可见 [`LICENSE`](LICENSE)。本项目只是把它移植到 Manifest V3 并去除依赖，
+> 算法与生成结果均未改变。
+
 原版是 2013 年的 **Manifest V2** 扩展，用 CoffeeScript + Browserify 构建，依赖 jQuery 和
 Bootstrap。当前 Chrome 已彻底停用 Manifest V2，且原仓库里的构建产物（`*-bundle.js`）是
 `.gitignore` 掉的，没有构建工具链根本无法加载。
@@ -23,6 +29,7 @@ Bootstrap。当前 Chrome 已彻底停用 Manifest V2，且原仓库里的构建
 ```
 chrome-mv3/
 ├── manifest.json            # Manifest V3
+├── LICENSE                  # MIT（保留原作者 © 2013 Chen Yufei）
 ├── popup.html               # 弹窗页面
 ├── options.html             # 选项页面
 ├── css/style.css            # 取代 Bootstrap 的极简样式
@@ -71,3 +78,21 @@ Base64 → 按规则筛选/替换符号。重构后：
 
 存储格式（`chrome.storage.sync` 的站点选项、`localStorage` 里的盐、各键名）与原版保持一致，
 因此以**相同扩展 ID** 发布后，老用户已同步的站点选项可无缝继续使用。
+
+## 权限
+
+| 权限 | 用途 |
+|---|---|
+| `activeTab` | 点开弹窗时临时读取**当前标签页的网址**，用于预填“站点”。不申请宽泛的 `tabs`，因此不会出现“读取你的浏览记录”提示。 |
+| `storage` | 用 `chrome.storage.sync` 保存各站点的密码参数（符号数/长度/代数/哈希次数、可选用户名）。 |
+
+**隐私**：MyPass 不收集、不上传任何数据，无网络请求、无统计追踪；口令绝不存储。
+详见 [`../PRIVACY.md`](../PRIVACY.md)。
+
+## 致谢 / Credits
+
+- 原始 **MyPass**：[Chen Yufei (cyfdecyf)](https://github.com/cyfdecyf/mypass) —— MIT，© 2013。
+- 密码算法 **One Shall Pass v2**：[Maxwell Krohn (maxtaco)](https://github.com/maxtaco/oneshallpass)。
+- 图标：@naruil（沿用原版）。
+
+本仓库（Manifest V3 移植与重构）同样以 MIT 协议发布，并保留上述全部署名。

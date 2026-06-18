@@ -15,5 +15,6 @@
     "default_popup": "popup.html"
   },
   "options_page": "options.html",
-  "permissions": [ "tabs", "storage" ]
+  "homepage_url": "https://github.com/YingshuoTao/mypass-ng",
+  "permissions": [ "activeTab", "storage" ]
 }

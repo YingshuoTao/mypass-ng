@@ -2,6 +2,9 @@
 import * as ui from './ui.js';
 
 function callOnActivePage(callback) {
+  // Opening the popup is a user invocation, so the "activeTab" permission grants
+  // temporary access to the current tab (including its URL) for this query — no
+  // broad "tabs" permission needed.
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     callback(tabs && tabs[0]);
   });
